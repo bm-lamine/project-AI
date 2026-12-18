@@ -1,0 +1,38 @@
+{
+    "networks": [
+        {
+            "name": "nuv",
+            "layers": [
+                {
+                    "weights": [
+                        [
+                            1.0
+                        ]
+                    ],
+                    "biases": [
+                        0.0
+                    ],
+                    "activation": "linear"
+                }
+            ]
+        },
+        {
+            "name": "reference",
+            "layers": [
+                {
+                    "weights": [
+                        [
+                            1.0
+                        ]
+                    ],
+                    "biases": [
+                        0.0
+                    ],
+                    "activation": "linear"
+                }
+            ]
+        }
+      ]
+    }
+  ]
+}

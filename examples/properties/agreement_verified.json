@@ -1,0 +1,90 @@
+{
+    "kind": "property",
+    "name": "agreement_verified",
+    "inputs": [
+        {
+            "kind": "input_variable",
+            "name": "x",
+            "size": 1
+        }
+    ],
+    "precondition": {
+        "kind": "boolean_constant",
+        "value": true
+    },
+    "assignments": [
+        {
+            "kind": "network_assignment",
+            "result_name": "y_nuv",
+            "network_name": "nuv",
+            "input_name": "x"
+        },
+        {
+            "kind": "network_assignment",
+            "result_name": "y_ref",
+            "network_name": "reference",
+            "input_name": "x"
+        }
+    ],
+    "postcondition": {
+        "kind": "boolean_operation",
+        "operator": "and",
+        "operands": [
+            {
+                "kind": "comparison",
+                "operator": "le",
+                "left": {
+                    "kind": "arithmetic",
+                    "operator": "subtract",
+                    "operands": [
+                        {
+                            "kind": "output_ref",
+                            "name": "y_nuv",
+                            "index": 0
+                        },
+                        {
+                            "kind": "output_ref",
+                            "name": "y_ref",
+                            "index": 0
+                        }
+                    ]
+                },
+                "right": {
+                    "kind": "numeric_constant",
+                    "value": 0.0
+                }
+            },
+            {
+                "kind": "comparison",
+                "operator": "le",
+                "left": {
+                    "kind": "arithmetic",
+                    "operator": "subtract",
+                    "operands": [
+                        {
+                            "kind": "output_ref",
+                            "name": "y_ref",
+                            "index": 0
+                        },
+                        {
+                            "kind": "output_ref",
+                            "name": "y_nuv",
+                            "index": 0
+                        }
+                    ]
+                },
+                "right": {
+                    "kind": "numeric_constant",
+                    "value": 0.0
+                }
+            }
+          ]
+        },
+        "right": {
+          "kind": "numeric_constant",
+          "value": 0.0
+        }
+      }
+    ]
+  }
+}
