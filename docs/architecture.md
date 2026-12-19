@@ -8,9 +8,13 @@ The target design follows the paper's deduction pipeline:
 4. `solver`: solver adapter, Z3 backend, normalized solver outcomes, timing, and SAT model extraction.
 5. `counterexample`: replay against original models and original property semantics.
 6. `reporting`: reproducible reports, JSON serialization, and status vocabulary.
+7. `evaluation`: fixed benchmark cases, timed end-to-end runs, CSV/JSON exports, and charts.
 
-Milestones 1–5 implement all six layers. `verification.verify` is the end-to-end API, and
-`verification.verify_files` is the file-oriented entry point used by the CLI.
+Milestones 1–5 implement the six engine layers. `verification.verify` is the end-to-end API, and
+`verification.verify_files` is the file-oriented entry point used by the CLI. Milestone 6
+adds the local Streamlit UI, Milestone 7 adds the separate evaluation package, and
+Milestone 8 adds research-alignment and demonstration documentation plus a bundled
+inconclusive timeout example.
 
 The paper represents each network as a graph with one variable per neuron and encodes
 each neuron's weighted sum plus activation. Our MVP restricts networks to ordered,
@@ -42,3 +46,13 @@ holds and the postcondition fails. Rejected counterexamples are kept out of the 
 `verification.verify` adds replay validation, error handling, model fingerprints, timing,
 and a `VerificationReport`. `reporting.serialization` provides stable key ordering for
 JSON output. `cli.py` exposes file loading, readable summaries, JSON output, and exit codes.
+
+The UI calls the same verification and reporting APIs without duplicating solver logic.
+`evaluation.runner` calls `verify()` on fixed cases, records encoding/solver/total timing,
+memory, sizes, ReLU counts, and constraint counts, then exports JSON/CSV and SVG charts.
+Evaluation is isolated from the interactive verification path and does not change the
+supported fragment or verification semantics. See `docs/evaluation.md` for methodology,
+hardware assumptions, and limitations. The bundled examples are UI-level fixtures, and
+their optional fixed timeout is applied by the UI; the engine still accepts timeout from
+its caller. `docs/research-alignment.md` maps implemented and omitted concepts to the
+source paper, and `docs/demo-guide.md` describes the final presentation workflow.

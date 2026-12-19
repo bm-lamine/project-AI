@@ -104,6 +104,38 @@ NOT(postcondition)`. Shared inputs arise naturally because assignments select va
 - CLI exit codes are `0` for verified, `1` for confirmed violation, and `2` for inconclusive
   or invalid results. Inconclusive results are never successful exits.
 
+## Milestone 7 decisions
+
+- Evaluation is a separate package and does not add benchmark-only behavior to the
+  verification engine.
+- Benchmark cases are fixed synthetic networks and properties so expected statuses are
+  reproducible without external datasets or trained models.
+- Encoding time is measured with a separate `PropertyEncoder` pass; end-to-end `verify()`
+  timing still includes its own encoding, solving, replay, and report construction.
+- Solver time comes from the Z3 backend. `total_time_ms` is wall-clock time and is not
+  assumed to equal encoding plus solver time.
+- Peak memory uses Python `tracemalloc`, avoiding native process-memory dependencies.
+  It is labeled as Python-only in metadata, charts, documentation, and the UI.
+- `UNKNOWN`, `TIMEOUT`, and `ERROR` are counted separately and never treated as passes.
+- Reports use JSON/CSV with raw repeated runs plus averaged fields. Charts are generated
+  as dependency-free SVG so no plotting package is added.
+- Cases are limited to modest dense linear/ReLU sizes for the stated 8 GB / i5 target.
+
+## Milestone 8 decisions
+
+- The research-alignment document describes conceptual alignment without claiming a full
+  reproduction of learned specification networks, Marabou, or the paper's MNIST/GTSRB
+  evaluation.
+- The final demo keeps three distinct outcomes: verified agreement (`UNSAT`), violated
+  non-negativity (`SAT` with replay), and a deliberate timeout (`TIMEOUT`).
+- The timeout example is a UI-level fixture with a fixed 1 ms budget. It does not change
+  `verify()`, the solver adapter, or any verification semantics.
+- A 12-unit-wide, three-layer ReLU chain was selected because repeated local trials gave
+  `TIMEOUT` at 1 ms and `VERIFIED / UNSAT` at 2000 ms, making the inconclusive-versus-proof
+  distinction reproducible on the stated hardware class.
+- The demonstration guide documents objectives, component responsibilities, commands,
+  expected results, evaluation methodology, and limitations in one place.
+
 ## Known semantic gap and limitations
 
 The reference evaluator uses Python floating-point arithmetic. The Z3 backend currently

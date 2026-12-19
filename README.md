@@ -5,10 +5,12 @@ Neuro-symbolic verification MVP inspired by Xie, Kersting, and Neider,
 
 ## Current status
 
-Milestones 1–5 are implemented: deterministic loading/evaluation of the supported
+Milestones 1–8 are implemented: deterministic loading/evaluation of the supported
 network fragment, typed NESAL-like properties with solver-independent validation,
 solver-independent symbolic encoding, a Z3 backend, replay-checked counterexamples,
-structured JSON reports, and a verification CLI.
+structured JSON reports, a verification CLI, a local Streamlit UI, a reproducible
+evaluation suite with CSV/JSON exports and charts, research-alignment documentation,
+and a guided final demonstration with verified, violated, and inconclusive examples.
 
 ## Setup
 
@@ -133,6 +135,17 @@ uv run project-ai verify \
 The first example is verified. The second example is violated and prints a replay-checked
 counterexample. Add `--json` to either command for a deterministic JSON report.
 
+A deliberately inconclusive timeout demonstration is also bundled:
+
+```bash
+uv run project-ai verify \
+  --model examples/models/timeout_relu.json \
+  --property examples/properties/timeout_nonnegative.json \
+  --timeout-ms 1
+```
+
+It reports `TIMEOUT` and exits `2`. The same property verifies with `--timeout-ms 2000`.
+
 Exit codes are `0` for `VERIFIED`, `1` for `COUNTEREXAMPLE`, and `2` for `UNKNOWN`,
 `TIMEOUT`, `ERROR`, or invalid inputs.
 
@@ -142,3 +155,68 @@ Documentation:
 - `docs/decisions.md`
 - `docs/property-language.md`
 - `docs/encoding.md`
+- `docs/evaluation.md`
+- `docs/research-alignment.md`
+- `docs/demo-guide.md`
+
+## Frontend (Streamlit, Milestone 6)
+
+The frontend is a local, offline Streamlit UI that reuses `project_ai.verification` and
+reporting APIs (no duplicate verification logic, Z3 remains behind the existing backend).
+
+### Install
+
+```bash
+uv sync --all-extras
+```
+
+### Start the UI
+
+```bash
+uv run project-ai-ui
+# or
+uv run streamlit run src/project_ai/ui/streamlit_app.py
+```
+
+The app runs locally (default `http://localhost:8501`). No internet access is required.
+
+### Presentation workflow
+
+1. Open **Dashboard** to explain the workflow and supported fragment.
+2. Open **Verification workspace** or **Presentation mode**.
+3. Run **Verified: network agreement** (expected `VERIFIED / UNSAT`).
+4. Run **Violated: nonnegative output** (expected `COUNTEREXAMPLE / SAT`).
+5. Show the counterexample input values, replay-validation status, solver diagnostics, and download the JSON report.
+6. Run **Timeout: nonnegative output** (expected `TIMEOUT / TIMEOUT`) and explain that the fixed 1 ms budget is inconclusive.
+7. Optional: upload custom model/property JSON files (max 256 KB each).
+
+See `docs/demo-guide.md` for the full presentation script and `docs/research-alignment.md`
+for the comparison with the source paper.
+
+### Frontend limits
+
+- Local demo only; no auth/database/external services.
+- Uploads are JSON-only and size-limited (256 KB/file).
+- Supports the same mathematical fragment as the engine (dense linear/ReLU, scalar linear properties).
+- UNKNOWN/TIMEOUT/ERROR are shown as inconclusive, never as success.
+
+## Evaluation (Milestone 7)
+
+Benchmark suite (separate from normal verification): small/medium/larger dense linear/ReLU cases,
+verified and violated properties, different ReLU configurations.
+
+Run from Streamlit: **Evaluation** page -> "Run benchmark suite" (set timeout/trials), view table/charts,
+download JSON/CSV.
+
+Programmatic:
+
+```bash
+uv run python -c "from project_ai.evaluation import run_benchmark_suite, save_results; p=run_benchmark_suite(timeout_ms=5000,repeat=1); print(p['summary']); print(save_results(p,'artifacts/benchmarks'))"
+```
+
+Methodology: encoding time = separate `PropertyEncoder.encode` pass (constraint count); solver time =
+Z3 backend-reported; total time = wall-clock `verify()` (encode+solve+replay/report); peak memory =
+Python `tracemalloc` peak during `verify()` (not process RSS). UNKNOWN/TIMEOUT reported separately.
+
+Limitations: synthetic small networks only (8 GB / i5-6th-gen safe); times vary by load; memory is
+Python-only (excludes Z3 native RSS); supported fragment only (dense linear/ReLU, real arithmetic).

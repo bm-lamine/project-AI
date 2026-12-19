@@ -1,37 +1,29 @@
 {
-    "kind": "property",
-    "name": "nonnegative_violated",
-    "inputs": [
-        {
-            "kind": "input_variable",
-            "name": "x",
-            "size": 1
-        }
-    ],
-    "precondition": {
-        "kind": "boolean_constant",
-        "value": true
-    },
-    "assignments": [
-        {
-            "kind": "network_assignment",
-            "result_name": "y_nuv",
-            "network_name": "nuv",
-            "input_name": "x"
-        }
-    ],
-    "postcondition": {
-        "kind": "comparison",
-        "operator": "ge",
-        "left": {
-            "kind": "output_ref",
-            "name": "y_nuv",
-            "index": 0
-        },
-        "right": {
-            "kind": "numeric_constant",
-            "value": 0.0
-        }
+  "kind": "property",
+  "name": "nonnegative_violated",
+  "inputs": [
+    {
+      "kind": "input_variable",
+      "name": "x",
+      "size": 1
     }
+  ],
+  "precondition": {
+    "kind": "boolean_constant",
+    "value": true
+  },
+  "assignments": [
+    {
+      "kind": "network_assignment",
+      "result_name": "y_nuv",
+      "network_name": "nuv",
+      "input_name": "x"
+    }
+  ],
+  "postcondition": {
+    "kind": "comparison",
+    "operator": "ge",
+    "left": { "kind": "output_ref", "name": "y_nuv", "index": 0 },
+    "right": { "kind": "numeric_constant", "value": 0.0 }
   }
 }

@@ -1,0 +1,78 @@
+{
+    "kind": "property",
+    "name": "timeout_nonnegative",
+    "inputs": [
+        {
+            "kind": "input_variable",
+            "name": "x",
+            "size": 1
+        }
+    ],
+    "precondition": {
+        "kind": "boolean_operation",
+        "operator": "and",
+        "operands": [
+            {
+                "kind": "comparison",
+                "operator": "ge",
+                "left": {
+                    "kind": "input_ref",
+                    "name": "x",
+                    "index": 0
+                },
+                "right": {
+                    "kind": "numeric_constant",
+                    "value": -1.0
+                }
+            },
+            {
+                "kind": "comparison",
+                "operator": "le",
+                "left": {
+                    "kind": "input_ref",
+                    "name": "x",
+                    "index": 0
+                },
+                "right": {
+                    "kind": "numeric_constant",
+                    "value": 1.0
+                }
+            }
+        ]
+    },
+    "assignments": [
+        {
+            "kind": "network_assignment",
+            "result_name": "y",
+            "network_name": "timeout_relu",
+            "input_name": "x"
+        }
+    ],
+    "postcondition": {
+        "kind": "comparison",
+        "operator": "ge",
+        "left": {
+            "kind": "output_ref",
+            "name": "y",
+            "index": 0
+        },
+        "right": {
+            "kind": "numeric_constant",
+            "value": 0.0
+        }
+    }
+  ],
+  "postcondition": {
+    "kind": "comparison",
+    "operator": "ge",
+    "left": {
+      "kind": "output_ref",
+      "name": "y",
+      "index": 0
+    },
+    "right": {
+      "kind": "numeric_constant",
+      "value": 0.0
+    }
+  }
+}
