@@ -203,17 +203,24 @@ def report_download(report: VerificationReport) -> tuple[str, bytes, str]:
     return name, report_to_json(report).encode("utf-8"), "application/json"
 
 
+def status_label_from_payload(report_data: dict[str, Any]) -> str:
+    return f"{report_data.get('status', 'ERROR')} ({report_data.get('solver_outcome') or 'N/A'})"
+
+
 def status_label(report: VerificationReport) -> str:
-    outcome = report.solver_outcome or "N/A"
-    return f"{report.status.value} ({outcome})"
+    return status_label_from_payload(report_to_dict(report))
 
 
-def replay_status(report: VerificationReport) -> str:
-    validation = report.details.get("counterexample_validation")
+def replay_status_from_payload(report_data: dict[str, Any]) -> str:
+    validation = report_data.get("details", {}).get("counterexample_validation")
     if not isinstance(validation, dict):
-        if report.status.value == "COUNTEREXAMPLE":
+        if report_data.get("status") == "COUNTEREXAMPLE":
             return "No replay validation recorded"
         return "Not applicable"
     if validation.get("violation_reproduced") is True:
         return "Replay confirmed violation"
     return "Replay did not confirm violation"
+
+
+def replay_status(report: VerificationReport) -> str:
+    return replay_status_from_payload(report_to_dict(report))

@@ -232,8 +232,8 @@ The project deliberately omits:
 - Verification of real-world meanings such as "contains a stop sign" or "belongs to the
   training distribution."
 - General NeSAL support, CNN support, quantifier support, or arbitrary nonlinear networks.
-- Guarantees beyond the exact encoded dense linear/ReLU fragment, fixed input bounds,
-  real-arithmetic assumptions, and documented numeric replay tolerance.
+- Guarantees beyond the exact encoded dense linear/ReLU fragment, declared input
+  constraints, real-arithmetic assumptions, and documented numeric replay tolerance.
 
 In short: the shared core is the **neuro-symbolic property shape and deductive reduction
 to satisfiability checking**. The engineering differences favor a small, testable, local

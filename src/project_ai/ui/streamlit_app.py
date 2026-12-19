@@ -14,9 +14,11 @@ from project_ai.ui.app_logic import (
     load_example,
     load_networks_from_bytes,
     load_property_from_bytes,
+    replay_status_from_payload,
     report_download,
     report_payload,
     run_verification,
+    status_label_from_payload,
     summarize_network,
     summarize_property,
 )
@@ -371,21 +373,6 @@ def _fmt_ms(value: object) -> str:
     if isinstance(value, (int, float)):
         return f"{value:.3f}"
     return "n/A"
-
-
-def status_label_from_payload(report_data: dict) -> str:
-    return f"{report_data.get('status', 'ERROR')} ({report_data.get('solver_outcome') or 'N/A'})"
-
-
-def replay_status_from_payload(report_data: dict) -> str:
-    validation = report_data.get("details", {}).get("counterexample_validation")
-    if not isinstance(validation, dict):
-        if report_data.get("status") == "COUNTEREXAMPLE":
-            return "No replay validation recorded"
-        return "Not applicable"
-    if validation.get("violation_reproduced") is True:
-        return "Replay confirmed violation"
-    return "Replay did not confirm violation"
 
 
 def result_explanation(status: str) -> str:

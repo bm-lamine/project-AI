@@ -92,7 +92,7 @@ Expected:
 VERIFIED (UNSAT)
 ```
 
-The property requires two identical linear networks to agree on the same bounded input.
+The property requires two identical linear networks to agree on the same input.
 The solver proves that the violation formula is unsatisfiable. The report has no
 counterexample and replay is not applicable.
 

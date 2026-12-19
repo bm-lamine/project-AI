@@ -80,37 +80,4 @@
             }
         ]
     }
-  ],
-  "postcondition": {
-    "kind": "boolean_operation",
-    "operator": "and",
-    "operands": [
-      {
-        "kind": "comparison",
-        "operator": "le",
-        "left": {
-          "kind": "arithmetic",
-          "operator": "subtract",
-          "operands": [
-            { "kind": "output_ref", "name": "y_nuv", "index": 0 },
-            { "kind": "output_ref", "name": "y_ref", "index": 0 }
-          ]
-        },
-        "right": { "kind": "numeric_constant", "value": 0.0 }
-      },
-      {
-        "kind": "comparison",
-        "operator": "le",
-        "left": {
-          "kind": "arithmetic",
-          "operator": "subtract",
-          "operands": [
-            { "kind": "output_ref", "name": "y_ref", "index": 0 },
-            { "kind": "output_ref", "name": "y_nuv", "index": 0 }
-          ]
-        },
-        "right": { "kind": "numeric_constant", "value": 0.0 }
-      }
-    ]
-  }
 }

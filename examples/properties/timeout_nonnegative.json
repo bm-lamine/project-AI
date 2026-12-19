@@ -61,18 +61,4 @@
             "value": 0.0
         }
     }
-  ],
-  "postcondition": {
-    "kind": "comparison",
-    "operator": "ge",
-    "left": {
-      "kind": "output_ref",
-      "name": "y",
-      "index": 0
-    },
-    "right": {
-      "kind": "numeric_constant",
-      "value": 0.0
-    }
-  }
 }
